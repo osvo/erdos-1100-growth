@@ -1,5 +1,9 @@
 # The exponential rate of coprime adjacent divisors
 
+**Current lower bound** · [Beyond Fibonacci (PDF)](carrylower/carrylower.pdf) · [Source](carrylower/carrylower.tex) · [Exact certificate](carrylower/certificate.json) · [Block search](carrylower/search.py)
+
+The [fourth note](carrylower/) proves $g(k)\gg\beta^k$ with $\beta=((19+\sqrt{329})/2)^{1/6}=1.62729184785\ldots$. This exceeds the golden ratio. The proof counts carries between blocks of six prime weights. An exact example with 13 certified primes has 370 coprime adjacencies among its 8192 divisors.
+
 **Current upper bound** · [Pairing complements (PDF)](paircuts/paircuts.pdf) · [Source](paircuts/paircuts.tex) · [Rational certificate](paircuts/certificate.json)
 
 For every $k\ge1$ the [third note](paircuts/) proves $g(k)\le k^{9/14}(k+1)^{5/14}\sigma^k$ with $\sigma=1.8454587321\ldots<1.84546$. It gives a self-contained proof of the strongest bound in this repository.
@@ -24,10 +28,10 @@ $$
 
 The same exponential rate holds if one counts only a single layer of divisors with a common number of prime factors. For each fixed $k$ and $\varepsilon>0$, all sufficiently large $X$ permit a realization of the optimal single layer with primes in $[X,(1+\varepsilon)X]$.
 
-The first note quotes the classical upper base $3/2^{2/3}=1.88988\ldots$. The [second](translations/) and [third](paircuts/) notes improve it. Combined with the Fibonacci lower bound, the current result gives
+The first note quotes the classical upper base $3/2^{2/3}=1.88988\ldots$. The [second](translations/) and [third](paircuts/) notes improve it. The [fourth](carrylower/) improves the Fibonacci lower bound. Together they give
 
 $$
-\frac{1+\sqrt5}{2}\le\gamma\le\sigma<1.84546.
+1.62729 < \beta\le\gamma\le\sigma<1.84546.
 $$
 
 The exact base and the order of $g(k)$ up to constant factors remain open.
@@ -37,12 +41,15 @@ The exact base and the order of $g(k)$ up to constant factors remain open.
 Use Python 3.10 or later, with assertions enabled. The programs use only the standard library. The PDFs were built with TeX Live, latexmk, newtx and Source Sans Pro.
 
 ~~~sh
+python3 -B carrylower/check.py
+python3 -B carrylower/search.py
 python3 -B paircuts/check.py
 python3 -B translations/check.py
 python3 -B run.py
 python3 -B check_amplification.py
 python3 -B independent.py
 latexmk -pdf -outdir=build gaps1100.tex
+(cd carrylower && latexmk -pdf -outdir=build carrylower.tex)
 ~~~
 
 * [small.py](small.py) regenerates the [upper certificates](small.csv) for $h(1),\ldots,h(4)$ using all allowed sorted primary weight profiles.
