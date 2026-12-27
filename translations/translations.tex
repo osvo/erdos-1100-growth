@@ -1,0 +1,238 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={An improved upper bound for coprime adjacent divisors},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Coprime adjacent divisors}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1100(iii)\quad / \quad PARTIAL RESULT}\\[10pt]
+{\LARGE\bfseries\color{ink}An improved upper bound for\\[3pt] coprime adjacent divisors}\\[9pt]
+{\large Juan Camilo Osorio Oviedo}\\[3pt]
+{\small 27 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+Let $g(k)$ be the largest number of coprime adjacent pairs in the
+ordered divisor list of a squarefree integer with $k$ prime factors.
+We prove $g(k)\le k^{5/7}\rho^k$ for an explicit $\rho<1.85839$.
+This reduces the exponential upper bound $3/2^{2/3}=1.88988\ldots$
+of Erd\H os and Tenenbaum. We translate both endpoints of each gap by
+the same integer vector and separate the translated pairs by binary
+cuts. Each cut admits at most one gap per translation. Disjointness
+of the sets of prime factors recovers the translation from the two
+endpoints.
+\end{abstract}
+
+\section{The bound}
+Let $1=d_1<\cdots<d_{\tau(n)}=n$ be all the positive divisors of $n$.
+For $k\ge 1$ put
+\[
+  g(k)=\max_{\substack{n\ {\rm squarefree}\\ \omega(n)=k}}
+       \#\{i<\tau(n):\gcd(d_i,d_{i+1})=1\},
+\]
+where indices start at one and $\omega$ counts distinct prime factors.
+Pairs may share an endpoint. Erd\H os asked how large $g(k)$ can be
+\cite[p.~173]{Erdos}. This is part (iii) of problem 1100 \cite{FC}.
+
+\begin{theorem}\label{thm:main}
+With the explicit constant $\rho$ of \cref{eq:rho}, for every $k\ge 1$,
+\[
+ g(k)\le k^{5/7}\rho^k,\qquad
+ \limsup_{k\to\infty}g(k)^{1/k}\le\rho<1.85839 .
+\]
+In particular $g(k)=O(1.85839^k)$.
+\end{theorem}
+
+Erd\H os and Tenenbaum \cite[Th\'eor\`eme~1]{ET} obtained the exponential
+upper base $3/2^{2/3}$. To recall the counting argument, take $v_i=\log p_i$
+for the primes dividing $n$ and put $v(A)=\sum_{i\in A}v_i$ for
+$A\subseteq[k]=\{1,\ldots,k\}$. A coprime pair gives disjoint $A,B$
+and a gap $(v(A),v(B))$ in the ordered subset sums. Each of $A,B$ and
+$C=[k]\setminus(A\cup B)$ determines the pair. For $C$, the midpoint
+$(v([k])-v(C))/2$ determines the gap. One of the three sets has size
+at most $k/3$, giving
+\[
+  g(k)\le 3\sum_{0\le i\le k/3}\binom{k}{i}
+  \le 3(3/2^{2/3})^k .
+\]
+The last step weights the terms by $2^{k/3-i}\ge 1$. We keep the
+injectivity of $C$ and replace the counts of $A$ and $B$ by a joint
+estimate for translated endpoints.
+
+\newpage
+\section{A translation inequality}
+Take arbitrary $v\in\R^k$. Let $S$ index pairs of subsets
+$(A_s,B_s)$ of $[k]$ with $A_s\cap B_s=\varnothing$. Write
+\[
+ a_s=v(A_s),\quad b_s=v(B_s),\quad C_s=[k]\setminus(A_s\cup B_s),
+ \quad c_s=|C_s|.
+\]
+We use either of two hypotheses.
+\begin{enumerate}[label=\textnormal{(\Alph*)},leftmargin=2.3em]
+\item\label{it:G} $a_s<b_s$ and the open intervals $(a_s,b_s)$ are
+pairwise disjoint.
+\item\label{it:D} The $a_s$ are distinct and $b_s-a_s=d$ for a fixed
+$d\in\R$. The intervals need not be disjoint.
+\end{enumerate}
+In both cases the $C_s$ are distinct. Indeed $v([k])-v(C_s)=a_s+b_s$
+determines the midpoint in~\ref{it:G} and the start in~\ref{it:D}.
+
+Let $x,z$ be finitely supported nonnegative sequences on $\Z$ with
+$\sum_j x_j^2=\sum_j z_j^2=1$. Assume
+\begin{equation}\label{eq:pq}
+ p=\sum_j z_j x_j x_{j+1}>0,\qquad
+ q=\sum_j z_j x_j^2>0,\qquad m=|\supp x|.
+\end{equation}
+\begin{lemma}\label[lemma]{lem:trans}
+Under either hypothesis we have
+\[
+ \sum_{s\in S}p^{k-c_s}q^{c_s}\le K,\qquad
+ K=\begin{cases}
+ \tfrac12\lceil k\log_2 m\rceil & \text{under \ref{it:G}},\\
+ 1 & \text{under \ref{it:D}}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For $X,t\in\Z^k$ define $F(X)=\prod_i x_{X_i}$ and
+$Z(t)=\prod_i z_{t_i}$. Both have squared norm one. Expand the left side as
+\begin{equation}\label{eq:expansion}
+ \sum_{s\in S}\sum_{t\in\Z^k} Z(t) F(X) F(Y),\qquad
+ X=t+\ind_{A_s},\quad Y=t+\ind_{B_s}.
+\end{equation}
+Here $\ind_A$ denotes the indicator vector. A coordinate of $A_s$ or
+$B_s$ contributes $p$ and each other coordinate contributes $q$.
+We retain only nonzero terms. The ordered pair $(X,Y)$ recovers $t$
+as its coordinatewise minimum, since $A_s$ and $B_s$ are disjoint.
+It then recovers both sets and hence $s$.
+
+Write $r(E)=\sum_{X:\,v\cdot X\in E}F(X)^2$ for the induced probability
+measure on $\R$. Suppose~\ref{it:G} holds. On the at most $m^k$ distinct
+points of $\supp r$, build a binary tree by splitting each nonsingleton
+node into a lower half $L$ and an upper half $R$ whose sizes differ by
+at most one. Stop at singletons. The height is at most $\lceil k\log_2 m\rceil$.
+Assign each term of \eqref{eq:expansion} to the node where $v\cdot X$
+and $v\cdot Y$ first separate. These points are strictly ordered because
+their difference, right minus left, is $b_s-a_s>0$.
+
+At this node choose $\max L<h<\min R$. For each assigned term,
+$h-v\cdot t\in(a_s,b_s)$. Thus each $t$ occurs at most once at the node,
+even if original gaps share endpoints. Cauchy--Schwarz, with sums over
+the assigned terms, now gives
+\[
+ \sum Z(t)F(X)F(Y)
+ \le\left(\sum Z(t)^2\right)^{1/2}
+     \left(\sum F(X)^2 F(Y)^2\right)^{1/2}
+ \le\sqrt{r(L)r(R)}\le\tfrac12 r(L\cup R).
+\]
+The second factor uses the recovery of $(s,t)$ from $(X,Y)$. At any
+one depth the nodes are disjoint, so they contribute at most $1/2$.
+Summing over the internal depths proves the first bound.
+
+Under~\ref{it:D}, group terms by $u=v\cdot X$. For given $u,t$ the
+identity $a_s=u-v\cdot t$ specifies at most one $s$. Also
+$v\cdot Y=u+d$. The same Cauchy--Schwarz estimate bounds this group by
+$\sqrt{r(\{u\})r(\{u+d\})}$. Its sum over $u\in\supp r$ is at most one
+by Cauchy--Schwarz, including when $d=0$.
+\end{proof}
+
+\newpage
+\section{Counting the gaps}
+Set $M_s=p^{k-c_s}q^{c_s}$. For any $\lambda>0$, H\"older's
+inequality and \cref{lem:trans} give
+\begin{align*}
+ |S|&=\sum_s M_s^{\lambda/(1+\lambda)} M_s^{-\lambda/(1+\lambda)}
+ \le\left(\sum_s M_s\right)^{\lambda/(1+\lambda)}
+     \left(\sum_s M_s^{-\lambda}\right)^{1/(1+\lambda)}\\
+ &\le K^{\lambda/(1+\lambda)}
+       (p^{-\lambda}+q^{-\lambda})^{k/(1+\lambda)}.
+\end{align*}
+The last step enlarges the sum over the distinct $C_s$ to all subsets
+of $[k]$. Take $\lambda=5/2$ and let $x,z$ be the unit vectors obtained
+by normalizing, separately, the rows
+\[
+  (760,635,141,1),\qquad (950,313,9),
+\]
+starting at index zero with all unlisted entries zero. Thus $m=4$. Put
+\begin{equation}\label{eq:rho}
+  \rho=(p^{-5/2}+q^{-5/2})^{2/7}.
+\end{equation}
+In \eqref{eq:pq} these rows give $p=P/\sqrt W$, $q=Q/\sqrt W$ with
+\[
+ P=486495724,\quad Q=675108354,\quad W=1001965277823916950.
+\]
+For an integer check, $W$ is the squared norm of the second row times
+the fourth power of the norm of the first. Direct multiplication gives
+\[
+ 10^{24}W^5<6072511^4P^{10},\qquad
+ 10^{24}W^5<2676900^4Q^{10}.
+\]
+Taking fourth roots and adding proves
+\[
+ \rho^7<\left(\frac{8749411}{10^6}\right)^2
+             <\left(\frac{185839}{10^5}\right)^7.
+\]
+In case~\ref{it:G} we have $K=k$, so the bound is $k^{5/7}\rho^k$.
+The divisor gaps satisfy~\ref{it:G}. This proves \cref{thm:main},
+since $k^{5/7}(\rho/1.85839)^k$ tends to zero. Case~\ref{it:D} gives
+$|S|\le\rho^k$ for distinct starts with a fixed difference.
+
+\paragraph{Scope.}
+The proof above is independent of the existence of the limit
+$\gamma=\lim g(k)^{1/k}$ proved in the companion note \cite{Rate}.
+The Fibonacci construction of \cite[Theorem~3(a)]{CSS} gives
+$\gamma\ge (1+\sqrt5)/2$, as explained in \cite{Rate}.
+The exact base and the order up to constant factors remain open.
+OpenAI Codex developed this proof, text and code. The checks in the
+repository include independent AI reviews. External review is invited.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\raggedright
+\bibitem{Erdos} P. Erd\H os,
+\href{https://www.renyi.hu/~p_erdos/1981-33.pdf}{Some problems and results
+on additive and multiplicative number theory}.
+\emph{Analytic Number Theory} (Philadelphia, 1980), 1981, 171--182.
+\bibitem{FC} Google DeepMind, Formal Conjectures,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1100.lean}{Erd\H os 1100},
+\texttt{erdos\_1100.parts.iii}.
+\bibitem{ET} P. Erd\H os and G. Tenenbaum,
+\href{https://www.renyi.hu/~p_erdos/1989-37.pdf}{Sur les fonctions arithm\'etiques
+li\'ees aux diviseurs cons\'ecutifs}. \emph{J. Number Theory} \textbf{31}
+(1989), 285--311.
+\bibitem{Rate} J. C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-1100-growth/blob/f8da12c0c2615b7fe58ae9ad383295448f3867b3/gaps1100.pdf}{The exponential rate of coprime adjacent divisors}.
+Research note, 27 December 2026.
+\bibitem{CSS} I. Chevyrev, D. Searles and A. Slinko,
+\href{https://arxiv.org/pdf/1103.3938}{On the number of facets of polytopes
+representing comparative probability orders}.
+\emph{Order} \textbf{30} (2013), 749--761. Numbering as in arXiv:1103.3938v1.
+\end{thebibliography}
+\end{document}

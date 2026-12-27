@@ -1,5 +1,9 @@
 # The exponential rate of coprime adjacent divisors
 
+**New exponential upper bound** · [Second note (PDF)](translations/translations.pdf) · [Source](translations/translations.tex) · [Integer checks](translations/check.py)
+
+For every $k\ge1$ the second note proves $g(k)\le k^{5/7}\rho^k$ with $\rho=1.8583897274\ldots<1.85839$. The proof uses translated subset sums and is independent of the limit theorem in the first note.
+
 Juan Camilo Osorio Oviedo · 27 December 2026
 
 [Manuscript (PDF)](gaps1100.pdf) · [LaTeX source](gaps1100.tex) · [Research record](RESEARCH.md) · [Reproduce the checks](run.py)
@@ -16,13 +20,20 @@ $$
 
 The same exponential rate holds if one counts only a single layer of divisors with a common number of prime factors. For each fixed $k$ and $\varepsilon>0$, all sufficiently large $X$ permit a realization of the optimal single layer with primes in $[X,(1+\varepsilon)X]$.
 
-The existing bounds put $\gamma$ between the golden ratio and $3/2^{2/3}$. Its value and the order of $g(k)$ up to constant factors remain open.
+The first note quotes the classical upper base $3/2^{2/3}=1.88988\ldots$. The [second note](translations/) improves it. Combined with the Fibonacci lower bound, this yields
+
+$$
+\frac{1+\sqrt5}{2}\le\gamma\le\rho<1.85839.
+$$
+
+The exact base and the order of $g(k)$ up to constant factors remain open.
 
 ## Reproduction
 
-Use Python 3.10 or later, with assertions enabled. Both programs use only the standard library. The PDF was built with TeX Live, latexmk, newtx and Source Sans Pro.
+Use Python 3.10 or later, with assertions enabled. The programs use only the standard library. The PDFs were built with TeX Live, latexmk, newtx and Source Sans Pro.
 
 ~~~sh
+python3 -B translations/check.py
 python3 -B run.py
 python3 -B check_amplification.py
 python3 -B independent.py

@@ -28,6 +28,14 @@ Two AI reviewers independently received the mathematical arguments without a pro
 
 The limit proof is analytic. The independent check in [check_amplification.py](check_amplification.py) includes mixed secondary signs, zero primary coordinates and a second two-block example. [run.py](run.py) checks the four exact auxiliary maxima, the two-block construction, all 1,024 divisors of a ten-prime example and dyadic rounding on 17,830 eligible pairs from 2,441 vectors. Decimal exponentials suggest prime candidates. Integer comparisons, gcd and trial division certify the example. No machine-checked proof or human peer review is claimed.
 
+## New bound via translations
+
+The [second note](translations/translations.pdf) gives the strict upper base $\rho<1.85839$, improving $3/2^{2/3}$ from [Erdős and Tenenbaum, Theorem 1](https://www.renyi.hu/~p_erdos/1989-37.pdf). I also checked [Ross's upper bound](https://zenodo.org/records/20767146), [MathWorld](https://mathworld.wolfram.com/CoprimeConsecutiveDivisors.html), the problem wiki, and searches under both divisor terminology and comparative probability orders. I found no earlier bound below this classical base. Independent checks of priority are welcome.
+
+Initially I restricted translations to subsets of the unused coordinates. Allowing small integer translations on every coordinate improves the estimate. The overlap at a cut is controlled because for a fixed translation the cut specifies at most one original interval. The endpoints specify the translation by coordinatewise minimum. A tree of cuts gives a direct bound for the original gaps, avoiding rounding. A fixed difference gives an even shorter grouping argument.
+
+Two reviewers were independently given both cases of the mathematical argument without a suggested verdict. They tested the recovery map, collisions of projected sums, signed and zero weights, touching gaps, the case of zero shift and the integer certificate. They reported no outstanding objections. Their separate exploratory tests used 220 and 340 weight vectors, with overlap. The public [integer check](translations/check.py) uses an additional grid of 923 sorted vectors and includes two negative controls. The explicit weights were selected by numerical experimentation. The comparisons proving the stated bound are integer inequalities and require no optimality claim.
+
 ## Next step
 
 Test the inequality $h(k)\le ((1+\sqrt5)/2)^k$. Proving it in all dimensions would identify the rate. A single violation would improve the known exponential lower bound. Ignoring the secondary order gives a useful relaxation for small systems. Larger systems require control of which disjoint representatives can be maximal and minimal under the same secondary order.
