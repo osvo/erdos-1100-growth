@@ -1,0 +1,273 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Redundant digits and coprime adjacent divisors},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Coprime adjacent divisors}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1100(iii)\quad / \quad PARTIAL RESULT}\\[10pt]
+{\LARGE\bfseries\color{ink}Redundant digits and coprime adjacent divisors}\\[5pt]
+{\large Juan Camilo Osorio Oviedo}\\[3pt]
+{\small 27 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+Let $g(k)$ be the maximum number of coprime adjacent pairs in the
+increasing divisor list of a squarefree product of $k$ primes.
+We prove $g(k)\gg\beta^k$, where $\beta=1.6382603484\ldots$ is the
+sixth root of the largest real zero of $X^3-20X^2+13X-2$.
+The construction permits multiple representations of the same sum
+across digit positions. A finite automaton determines which representations
+are extremal in a single linear order and counts the resulting boundaries
+without repetition.
+\end{abstract}
+
+\section{A lower bound}
+Erd\H os \cite[p.~173]{Erdos} asked for the growth of $g(k)$ and gave the
+equivalent problem of counting disjoint neighbors in an order of subset
+sums. See also \cite{FC}. The Fibonacci construction \cite{CSS,Wiki}
+gives a lower bound with base $(1+\sqrt{5})/2$. In \cite{Earlier} we
+obtained the base $1.6272918478\ldots$ by keeping the primary digits
+below the radix and alternating two comparisons. Here a digit can
+equal the radix. This changes which comparisons are needed.
+
+\begin{theorem}\label{main}
+Let $c_0=1$, $c_1=13$, $c_2=251$ and
+\[
+ c_{m+3}=20c_{m+2}-13c_{m+1}+2c_m \qquad(m\ge0).
+\]
+Then $g(6m+1)\ge c_m$ for all $m\ge0$. In particular
+$g(k)\gg\beta^k$ for all $k\ge1$, with $\beta$ as in the abstract.
+\end{theorem}
+
+\paragraph{From tied sums to neighbors.}
+Assign each coordinate a positive integer weight and a secondary
+integer weight of either sign. For a subset, order the two sums
+lexicographically, primary sum first. Suppose secondary sums distinguish
+subsets within each primary class. Write $U_t$ and $V_t$ for the subsets
+of greatest and least secondary sum in class $t$ when it is nonempty.
+For a positive integer $D$, call a start $t$ eligible if both
+$U_t,V_{t+D}$ exist and are disjoint.
+
+For $n$ coordinates the number of eligible starts is at most $g(n+1)$
+\cite{First}. Indeed append a coordinate of primary weight $D$ and
+secondary weight $-1$ minus the sum of the absolute values of all
+earlier secondary weights. Within class $t+D$, all subsets containing
+this coordinate precede those omitting it. At the boundary the last
+subset in the first part is $U_t$ with the new coordinate, and the
+first subset in the second part is $V_{t+D}$. Eligibility makes them
+disjoint. Distinct starts give distinct boundaries in the full order.
+
+Add a sufficiently small positive multiple of the secondary weights
+to the primary weights. The resulting positive real weights $v_i$
+realize the strict order, by finiteness. Choose primes
+$e^{Tv_i}<p_i<2e^{Tv_i}$ using Bertrand's postulate for sufficiently
+large $T$. The intervals are then disjoint, and the uniform error
+bound $(n+1)\log 2$ in comparing logarithms is less than $T$ times
+the smallest positive gap between subset sums of the $v_i$.
+Thus the same order occurs among all divisors of $\prod_i p_i$.
+
+\section{Testing all representations}
+Take a block of $b$ positive integer primary weights $w_i$ with
+$B=\sum_i w_i$. Assume that every integer from $0$ to $B$ occurs
+as a subset sum. Give the coordinates integer secondary weights $z_i$
+such that the $2^b$ secondary sums are distinct. For a local subset $A$
+write $z(A)=\sum_{i\in A}z_i$. Denote the two extrema in the local
+primary class $x$ by $P_x$ (greatest) and $Q_x$ (least).
+
+Fix integers $2\le L\le B+1$, $0<d<L$, and $m\ge1$. For $0\le h<m$
+use one copy of the block, with weights $L^h w_i$ and $H^h z_i$,
+where $H=2+\sum_i|z_i|$. Put
+\[
+ R_h=\sum_{j=0}^{h-1} L^j,\qquad S_h=B R_h,\qquad D=d R_m .
+\]
+At the most significant block $h$ where two subsets differ, the absolute
+secondary difference is at least $H^h$. All lower blocks together contribute
+at most $(H-2)(H^h-1)/(H-1)<H^h$. This proves strictness and fixes the
+direction of comparison.
+
+\begin{proposition}\label{auto}
+The following finite rule counts exactly the eligible starts for these
+$bm$ coordinates and shift $D$. Start at $(a,u,v,r,s)=(0,0,0,0,0)$.
+For one step choose integers $x,y\in[0,B]$ satisfying
+\begin{equation}\label{test}
+  a+d+x-y\equiv0\pmod L,\qquad P_x\cap Q_y=\varnothing .
+\end{equation}
+Impose both tests below, restricting $j$ in each to $[0,B]\cap\mathbb Z$.
+\[
+\begin{aligned}
+ z(P_x)&\ge z(P_j) &&\text{for }x-v\le j\le x+u,\\
+ z(Q_y)&\le z(Q_j) &&\text{for }y-s\le j\le y+r .
+\end{aligned}
+\]
+The next state is
+\begin{equation}\label{update}
+ \left(\frac{a+d+x-y}{L},\
+ \floor{\frac{x+u}{L}},\
+ \floor{\frac{B-x+v}{L}},\
+ \floor{\frac{y+r}{L}},\
+ \floor{\frac{B-y+s}{L}}\right).
+\end{equation}
+Count choices separately even when they have the same destination.
+Accept after $m$ steps exactly when the first entry is zero.
+\end{proposition}
+
+\begin{proof}
+Read the blocks from least to most significant. After $h$ steps let $p,q$
+be the two primary sums in the blocks already read. Then
+\[
+ a=\frac{p+dR_h-q}{L^h},\qquad
+ (u,v,r,s)=
+ \left(\floor{\frac{p}{L^h}},\floor{\frac{S_h-p}{L^h}},
+       \floor{\frac{q}{L^h}},\floor{\frac{S_h-q}{L^h}}\right).
+\]
+These identities hold initially and give \eqref{update} on adding
+$xL^h,yL^h$ to $p,q$. All entries are bounded in absolute value
+by $(B+d)/(L-1)$ since $0\le p,q\le S_h$. The carry $a$ may be signed.
+Total difference $D$ requires every intermediate divisibility in
+\eqref{test}, since higher blocks contribute multiples of $L^{h+1}$.
+Conversely a final zero carry gives total difference $D$.
+
+The first $h$ blocks attain all integers in $[0,S_h]$. This holds for
+$h=0$, and $S_h\ge L^h-1$ makes the translates of this interval
+by $jL^h$, $0\le j\le B$, cover $[0,S_{h+1}]$ without integer gaps.
+Consequently, holding all higher blocks fixed, a competitor can change
+$x$ to $j$ precisely when
+\[
+ 0\le p+(x-j)L^h\le S_h .
+\]
+This gives the first interval in the proposition. The same reasoning
+with $q$ gives the second.
+
+Any global extremum uses the local extremum in each block. If an interval
+test fails, a better block can be completed by a lower prefix as just
+shown, contradicting global extremality. Conversely compare a candidate
+passing the tests with any other subset of the same primary sum.
+At the highest differing block, the competitor's primary digit lies
+in the tested interval. Local optimality and distinct local secondary
+sums force the competitor to lose strictly there, hence globally.
+
+Thus each accepted walk specifies disjoint global extrema, and every
+eligible start yields an accepted walk. The start determines both extrema
+uniquely, hence determines the digits at every position and the entire
+walk. This proves the count even when a primary sum has several
+representations by the allowed digits.
+\end{proof}
+
+\section{Six weights in base 48}
+Use
+\[
+ w=(1,2,3,6,12,24),\qquad z=(2,1,4,-8,16,-32),\qquad L=48,\quad d=16 .
+\]
+Here $B=48$. Each primary weight is at most one plus the sum of its
+predecessors, so there are no gaps. In increasing order of absolute
+value the secondary weights have magnitudes $1,2,4,8,16,32$,
+which distinguish all subsets by the largest differing magnitude.
+
+The reachable states in Proposition~\ref{auto} index the rows and columns of the transition matrix $M$. Its rows give the following counts by source.
+\[
+\begin{array}{c@{\qquad}rrrr}
+\toprule
+(a,u,v,r,s)&1&2&3&4\\
+\midrule
+(0,0,0,0,0)&12&1&1&7\\
+(0,0,1,0,0)&8&2&0&6\\
+(1,0,0,0,1)&7&1&1&4\\
+(1,0,0,0,0)&10&1&1&6\\
+\bottomrule
+\end{array}
+\]
+For a direct way to reproduce the table, label a subset by its binary
+mask, starting with bit $0$ for weight $1$. Classes $3i+1,3i+2$ have
+the single masks $4i+1,4i+2$ for $0\le i<16$. For $1\le i<16$,
+class $3i$ has masks $4i$ and $4(i-1)+3$. The former wins the maximum
+exactly when the exponent of $2$ in $i$ is even, by the largest differing
+secondary magnitude. Classes $0,48$ have masks $0,63$. For each row
+and $x=0,\ldots,48$, try $y=(x+16+a)\bmod 48$ and also $48$ when the
+residue is zero. Delete intersecting masks. In row 2 delete also
+$x>0$ with $z(P_x)<z(P_{x-1})$, and in row 3 delete $y>0$ with
+$z(Q_y)>z(Q_{y-1})$. Tally \eqref{update} for the remaining choices.
+This gives the four rows above with no destination outside the table.
+
+\begin{proof}[Proof of \cref{main}]
+Set $b_m=(1,0,0,0)M^m(1,1,0,0)^{\mathsf T}$. The first two states
+are accepting, so $g(6m+1)\ge b_m$ for $m\ge1$. Also $g(1)=b_0=1$.
+One computes $b_1=13$, $b_2=251$, $b_3=4853$ and
+\[
+ \det(XI-M)=(X-1)F(X),\qquad F(X)=X^3-20X^2+13X-2 .
+\]
+By Cayley--Hamilton, $b_{m+3}-20b_{m+2}+13b_{m+1}-2b_m$ is
+constant. At $m=0$ it vanishes, proving $b_m=c_m$.
+
+Since $M^2$ is positive, Perron--Frobenius gives
+$b_m\sim C\rho^m$ for $C>0$ and the spectral radius $\rho$ of $M$.
+The polynomial $F$ is strictly increasing on $[19,\infty)$ with
+$F(19)<0<F(20)$. Its zero there is an eigenvalue. There is no larger
+real eigenvalue, so that zero is $\rho$.
+Substitution gives $F(1.6382603484^6)<0<F(1.6382603485^6)$.
+Appending a prime larger than the preceding product preserves the
+old divisor list as an initial segment. Take $m=\floor{(k-1)/6}$
+and use $6m\ge k-6$ to obtain the claimed bound.
+\end{proof}
+
+\paragraph{Scope and checks.}
+The walks count only the class boundaries selected by the construction.
+For $m=1,2$ the complete subset orders after appending the coordinate
+have $21$ and $296$ disjoint adjacencies, respectively. The rule
+counts $13$ and $251$ of them. The accompanying program also checks
+all $2^{18}$ subsets before appending the coordinate for $m=3$.
+The exact exponential rate of $g(k)$ remains open.
+OpenAI Codex developed the proof, code and text. Additional AI agents
+performed internal adversarial checks. Independent human review is invited.
+
+\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2.25pt}\raggedright
+\bibitem{Erdos} P. Erd\H os,
+\href{https://www.renyi.hu/~p_erdos/1981-33.pdf}{Some problems and results on
+additive and multiplicative number theory}. \emph{Analytic Number Theory}
+(Philadelphia, 1980), 1981, 171--182, p.~173.
+\bibitem{FC} Google DeepMind, Formal Conjectures,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1100.lean}{Erd\H os 1100},
+\texttt{erdos\_1100.parts.iii}.
+\bibitem{CSS} I. Chevyrev, D. Searles and A. Slinko,
+\href{https://arxiv.org/pdf/1103.3938}{On the number of facets of polytopes
+representing comparative probability orders}. \emph{Order} \textbf{30}
+(2013), 749--761. See Definitions 4--5 and Theorem 3(a) of the preprint.
+\bibitem{Wiki} Erd\H os Problems,
+\href{https://erdosproblems.ai/wiki/problems/divisors/E1100}{Problem 1100,
+assessment and sources}. See the deduction from the flippable pairs of
+\cite{CSS}.
+\bibitem{First} J. C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-1100-growth/blob/f8da12c0c2615b7fe58ae9ad383295448f3867b3/gaps1100.pdf}{The exponential rate of coprime adjacent divisors}.
+Research note, 27 December 2026.
+\bibitem{Earlier} J. C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-1100-growth/blob/adb17387c2d08b188c2882c1f5af07cc77b40e5c/carrylower/carrylower.pdf}{Beyond Fibonacci for coprime adjacent divisors}.
+Research note, 27 December 2026.
+\end{thebibliography}
+\end{document}

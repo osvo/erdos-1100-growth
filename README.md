@@ -1,6 +1,10 @@
 # The exponential rate of coprime adjacent divisors
 
-**Current lower bound** · [Beyond Fibonacci (PDF)](carrylower/carrylower.pdf) · [Source](carrylower/carrylower.tex) · [Exact certificate](carrylower/certificate.json) · [Block search](carrylower/search.py)
+**Current lower bound** · [Redundant digits (PDF)](highblocks/highblocks.pdf) · [Source](highblocks/highblocks.tex) · [Exact certificate](highblocks/certificate.json) · [Block search](highblocks/search.py)
+
+The [fifth note](highblocks/) gives $g(k)\gg\beta^k$, where $\beta=1.6382603484\ldots$ is the sixth root of the largest real zero of $X^3-20X^2+13X-2$. A four-state rule counts a family of disjoint neighbors even when several digit expansions represent the same sum.
+
+**Earlier lower bound** · [Beyond Fibonacci (PDF)](carrylower/carrylower.pdf) · [Source](carrylower/carrylower.tex) · [Exact certificate](carrylower/certificate.json) · [Block search](carrylower/search.py)
 
 The [fourth note](carrylower/) proves $g(k)\gg\beta^k$ with $\beta=((19+\sqrt{329})/2)^{1/6}=1.62729184785\ldots$. This exceeds the golden ratio. The proof counts carries between blocks of six prime weights. An exact example with 13 certified primes has 370 coprime adjacencies among its 8192 divisors.
 
@@ -28,10 +32,10 @@ $$
 
 The same exponential rate holds if one counts only a single layer of divisors with a common number of prime factors. For each fixed $k$ and $\varepsilon>0$, all sufficiently large $X$ permit a realization of the optimal single layer with primes in $[X,(1+\varepsilon)X]$.
 
-The first note quotes the classical upper base $3/2^{2/3}=1.88988\ldots$. The [second](translations/) and [third](paircuts/) notes improve it. The [fourth](carrylower/) improves the Fibonacci lower bound. Together they give
+The first note quotes the classical upper base $3/2^{2/3}=1.88988\ldots$. The [second](translations/) and [third](paircuts/) notes improve it. The [fourth](carrylower/) and [fifth](highblocks/) notes improve the Fibonacci lower bound. Using the fifth note's notation for $\beta$ gives
 
 $$
-1.62729 < \beta\le\gamma\le\sigma<1.84546.
+1.6382603484 < \beta\le\gamma\le\sigma<1.84546.
 $$
 
 The exact base and the order of $g(k)$ up to constant factors remain open.
@@ -41,6 +45,8 @@ The exact base and the order of $g(k)$ up to constant factors remain open.
 Use Python 3.10 or later, with assertions enabled. The programs use only the standard library. The PDFs were built with TeX Live, latexmk, newtx and Source Sans Pro.
 
 ~~~sh
+python3 -B highblocks/check.py
+python3 -B highblocks/search.py
 python3 -B carrylower/check.py
 python3 -B carrylower/search.py
 python3 -B paircuts/check.py
@@ -50,6 +56,7 @@ python3 -B check_amplification.py
 python3 -B independent.py
 latexmk -pdf -outdir=build gaps1100.tex
 (cd carrylower && latexmk -pdf -outdir=build carrylower.tex)
+(cd highblocks && latexmk -pdf -outdir=build highblocks.tex)
 ~~~
 
 * [small.py](small.py) regenerates the [upper certificates](small.csv) for $h(1),\ldots,h(4)$ using all allowed sorted primary weight profiles.

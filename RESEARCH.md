@@ -54,6 +54,12 @@ Two independent AI checks of the base-14 argument reconstructed all its transiti
 
 The Fibonacci rate used for comparison comes from the representable orders in [Chevyrev, Searles and Slinko](https://arxiv.org/pdf/1103.3938), via the observation in the [problem wiki](https://erdosproblems.ai/wiki/problems/divisors/E1100). The present argument counts disjoint neighbors. It does not assert that they remain adjacent after every common disjoint addition, which would be required for flippability. The search through the publications listed above, the public tracker, and additional searches under both divisor and comparative-order terminology did not locate an earlier lower bound strictly above the golden ratio. Priority remains open to correction.
 
+## Redundant digits
+
+The [fifth note](highblocks/highblocks.pdf) raises the lower base to $1.6382603484\ldots$. Every integer digit from 0 through 48 is available in radix 48. Selecting extrema solely within each exact digit class misses comparisons against other representations of the same total. Conversely, requiring extrema among all congruent digits discards some valid boundaries. Comparing the most significant differing block first makes the test exact by keeping the available space above and below each of the two prefix sums. The number of states is bounded independently of the number of blocks.
+
+The [exploratory program](highblocks/search.py) ranks a restricted set of sign choices and block lengths. The [exact check](highblocks/check.py) uses the selected parameters alone and includes 444 additional examples. Two separate AI reviews reconstructed the state table and the three initial positive counts. One checked a further 144 examples. The second also verified the closed rule for choosing masks, the cancellation of the linear factor in the recurrence, and the rational brackets for the base. The resulting count is exact for the indicated boundaries, a lower bound on all coprime adjacencies. The proof now makes the identification of the Perron root explicit. No issue from the reviews remains open.
+
 ## Next step
 
-Test longer and mixed blocks with nontrivial carries. For the upper bound, use the requirement of one secondary order for all classes to control simultaneous choices of representatives. The interval between the lower and upper bases is still open.
+Determine whether allowing ties to be decided across several neighboring blocks changes the achievable rate. For the upper bound, use the requirement of one secondary order for all classes to control simultaneous choices of representatives. The interval between the lower and upper bases is still open.
