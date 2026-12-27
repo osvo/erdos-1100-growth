@@ -1,0 +1,384 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={The exponential rate of coprime adjacent divisors},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Coprime adjacent divisors}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tperp}{\tau_{\!\perp}}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\Fib}{\mathcal F}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1100(iii)\quad / \quad PARTIAL RESULT}\\[10pt]
+{\LARGE\bfseries\color{ink}The exponential rate of coprime adjacent divisors}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[3pt]
+{\small 27 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+Let $g(k)$ be the largest number of coprime adjacent pairs in the ordered
+divisor list of a squarefree integer with $k$ prime factors. We prove that
+$g(k)^{1/k}$ converges. We express the limit $\gamma$ as a supremum over
+finite maximization problems and show that $g(k)=O(k^2\log(2k)\gamma^k)$.
+The same rate holds in a single layer of divisors with equally many prime
+factors, even when the primes lie in an arbitrarily short fixed relative
+interval. The proof records the two ends of each class of equal subset
+sums and combines classes using a common shift. The value of $\gamma$
+remains open.
+\end{abstract}
+
+\section{The problem and the main results}
+For a positive integer $n$ with divisors $d_1<\cdots<d_{\tau(n)}$, write
+\[
+  \tperp(n)=\#\{1\le i<\tau(n):\gcd(d_i,d_{i+1})=1\},
+  \qquad g(k)=\max_{\substack{n\ \mathrm{squarefree}\\\omega(n)=k}}\tperp(n),
+\]
+where $\omega$ counts distinct prime factors. Adjacency refers to the
+entire ordered list unless a layer is specified. Pairs may share an
+endpoint. The third part of Erd\H os problem 1100 asks for the growth
+of $g$ \cite{Erdos,FC}. The other parts concern typical integers and
+maxima subject to $n\le x$ \cite{ET}.
+
+Erd\H os already gave the subset-sum formulation in \cite[p.~173]{Erdos}.
+For real weights $w=(w_1,\ldots,w_k)$ and $A\subseteq[k]=\{1,\ldots,k\}$,
+put $w(A)=\sum_{i\in A}w_i$. A layer comprises all $j$-element subsets for
+one value of $j$. Write $L(k)$ for the maximum, over $j$ and $w$ with
+all subset sums distinct, of the number of adjacent pairs $(A,B)$ in the
+increasing list of that layer with $A\cap B=\varnothing$. Requiring distinct
+sums only in the chosen layer gives the same maximum, since a sufficiently
+small generic perturbation preserves its order. We have $L(1)=0$.
+
+\begin{theorem}\label{thm:main}
+There is a real number $\gamma$ for which
+\[
+ \lim_{k\to\infty}g(k)^{1/k}=\lim_{k\to\infty}L(k)^{1/k}=\gamma,
+ \qquad \frac{1+\sqrt5}{2}\le\gamma\le \frac{3}{2^{2/3}}.
+\]
+For each fixed $k\ge 1$ and $\varepsilon>0$, every sufficiently large $X$
+admits $k$ distinct primes in $[X,(1+\varepsilon)X]$ whose product gives
+$L(k)$ coprime adjacent pairs in one layer of its full divisor list.
+\end{theorem}
+The bounds on $\gamma$ use existing estimates. The common rate gives
+$g(k)=\gamma^{k+o(k)}$. Its base and a sharp multiplicative estimate for
+$g(k)$ remain undetermined.
+
+\section{From divisors to classes of equal sums}
+\begin{lemma}\label[lemma]{lem:prime}
+Maximizing the number of adjacent pairs $(A,B)$ with $A\cap B=\varnothing$
+in the full subset-sum order over positive weights with distinct sums
+gives $g(k)$. The prime-interval assertion of \cref{thm:main} holds and
+$L(k)\le g(k)$.
+\end{lemma}
+
+\begin{proof}
+Use $w_i=\log p_i$ for the forward translation from a squarefree integer.
+For the converse fix $w$ and let $\delta>0$ be the least gap.
+For sufficiently large $T$, Bertrand's postulate applied to
+$\lfloor e^{Tw_i}\rfloor$ gives a prime $p_i$ between $e^{Tw_i}$ and
+$2e^{Tw_i}$. The intervals are then disjoint. All comparisons are
+preserved when $T\delta>k\log 2$.
+
+Now fix a vector realizing $L(k)$. By a positive affine change to its
+entries put them strictly inside $(0,\log(1+\varepsilon))$. This preserves
+the order in every layer. Choose disjoint open subintervals $(a_i,b_i)$
+about the new entries small enough that every choice in these intervals
+preserves the within-layer orders. By the prime number theorem each
+$(Xe^{a_i},Xe^{b_i})$ contains a prime for all sufficiently large $X$.
+The common term $\log X$ cancels within layers. If $X>(1+\varepsilon)^k$,
+each layer ends before the next one starts. The threshold may depend
+on both $k$ and $\varepsilon$.
+\end{proof}
+
+\paragraph{A fixed shift.}
+Give each coordinate a nonnegative integer $v_i$ and a real secondary
+weight $b_i$. Require $b_i>0$ whenever $v_i=0$. For each attained integer
+$s$ let $\Fib_s=\{A\subseteq[k]:v(A)=s\}$. We require $b(A)$ to be distinct
+within each such class. Let $U_s$ and $D_s$ be the subsets in $\Fib_s$ of
+largest and smallest $b$-sum respectively. For an integer $d>0$ define
+\[
+ \JJ(v,b,d)=\{s:\Fib_s,\Fib_{s+d}\ne\varnothing,\quad U_s\cap D_{s+d}=\varnothing\},
+ \qquad h(k)=\max_{v,b,d}|\JJ(v,b,d)|.
+\]
+Each starting value counts once. There are at most $2^k$ starting
+values, and $h(k)\ge1$ by taking $v_i=2^{i-1}$ and $d=1$.
+
+\begin{theorem}\label{thm:rates}
+Put $B_k=1+\lfloor\log_2(k^{1+k/2})\rfloor$. For positive $k,\ell$,
+\begin{align}
+ h(k+\ell)&\ge h(k)h(\ell),& h(k)&\le g(k+1),\label{eq:product}\\
+ g(k)&\le (4k-1)B_k\,h(k),&
+ L(2k+2)&\ge h(k)^2/(k+1)^4.\label{eq:back}
+\end{align}
+Consequently $\gamma=\sup_{k\ge1}h(k)^{1/k}$ and
+$g(k)\le(4k-1)B_k\,\gamma^k$.
+For each $k$ the search for $h(k)$ may be restricted to integers with
+$0\le v_i\le (k+1)^{(k+1)/2}$, $1\le d\le(k+1)^{(k+1)/2}$
+and $1\le b_i\le k^{k/2}$.
+\end{theorem}
+
+\section{Multiplication and rounding}\label{sec:round}
+
+\paragraph{Combining two shifts.}
+Take systems $(v,b,d)$ and $(v',b',d')$ attaining the two maxima
+in \eqref{eq:product}. Choose an integer $M>\sum_i v_i+d$.
+Use primary weights $(v,Mv')$, secondary weights $(b,Kb')$, and shift
+$d+Md'$. Each attained sum $s+Mt$ determines its two components, since
+$0\le s<M$. Its class is the Cartesian product of the old classes.
+We may choose $K>0$ so that all secondary comparisons within each product
+class are strict, by excluding finitely many values. Its two extremes
+are the corresponding unions of extremes in the factors. For every
+pair of counted starts $s,t$, the target has components $s+d,t+d'$.
+Thus $s+Mt$ is counted, and distinct pairs give distinct starts.
+
+\paragraph{Turning a shift into adjacency.}
+Append one coordinate of primary weight $d$ to a maximizing system for
+$h(k)$. Give it secondary weight $c<-\sum_i|b_i|$. At the primary value
+$s+d$, every subset using the new coordinate comes before every subset
+omitting it in increasing secondary order. For $s\in\JJ$, the boundary
+between these two groups is
+\[
+                   U_s\cup\{k+1\},\quad D_{s+d}.
+\]
+The two sets are disjoint, and they are adjacent in the full order because
+their class is an interval of that order. Distinct starts yield different
+classes. The
+lexicographic order of the two sums is realized by positive scalar
+weights $(v,d)+\eta(b,c)$ for sufficiently small $\eta>0$. Indeed the
+primary sums are integral, the secondary comparisons in each class
+are strict, and a coordinate with primary weight zero has positive
+secondary weight. Apply \cref{lem:prime} to finish \eqref{eq:product}.
+
+\begin{lemma}\label[lemma]{lem:bounded}
+Suppose a finite system in $m$ nonnegative variables has a feasible
+solution and prescribes homogeneous linear equalities and strict
+homogeneous linear inequalities with coefficients in $\{-1,0,1\}$.
+It has a nonnegative integer solution with each entry at most $m^{m/2}$.
+\end{lemma}
+\begin{proof}
+Orient strict inequalities with positive left side and scale a solution
+so these left sides are at least $1$. Minimize the sum of the variables
+on the resulting closed polyhedron. The sublevel set cut out by any
+feasible objective value is compact. A vertex of the minimizing face
+is a vertex of the polyhedron. Select $m$ independent active rows there,
+including any needed rows for nonnegativity. The right sides are zero
+or one. By Cramer's rule, multiplying the vertex by the absolute value
+of the active determinant gives integer coordinates. The numerator
+determinants are at most $m^{m/2}$ in absolute value by Hadamard's
+inequality. All originally required signs are preserved.
+\end{proof}
+
+For $h(k)$ preserve the signs, including zeros, of $v(A)-v(B)$ and
+$v(A)-v(B)-d$ for all subsets, together with the signs of the coordinates
+and $d$. Apply \cref{lem:bounded} with $m=k+1$. Before changing $v$ we
+may replace $b$ by $b+C v$ for large $C$ to make it positive, preserving
+all comparisons within original classes. Those classes have been
+preserved as sets. Apply the lemma with $m=k$ to the positive secondary
+weights and the required within-class comparisons. This proves the
+two finite bounds in \cref{thm:rates}.
+
+\paragraph{Extracting a common shift.}
+Start with an order attaining $g(k)$. Use \cref{lem:bounded} on the
+positive weights and the inequalities between successive sums.
+Obtain positive integral $w_i\le k^{k/2}$ realizing that order. The
+positive gaps in the list lie between $1$ and $k^{1+k/2}$. Split them
+into $B_k$ ranges $[\Delta,2\Delta)$ with $\Delta$ a power of two.
+
+Within one range, put
+\[
+            v_i=\lfloor 2k w_i/\Delta\rfloor,\qquad b_i=w_i.
+\]
+For every subset $E$ one has $0\le 2k w(E)/\Delta-v(E)<k$.
+Thus the $w$-sums in each $\Fib_s$ have diameter less than $\Delta/2$.
+For adjacent $A,B$ in the prescribed gap range, with $w(A)<w(B)$,
+\[
+              k< d:=v(B)-v(A)<5k .
+\]
+No member of $\Fib_{v(A)}$ can lie above $A$ in the original list,
+as it would lie strictly between $A$ and $B$. Likewise no member of
+$\Fib_{v(B)}$ can lie below $B$. Hence $A=U_{v(A)}$ and $B=D_{v(B)}$.
+If $A\cap B=\varnothing$, the start $v(A)$ is counted for this shift.
+For fixed range and shift, the start determines both endpoints.
+Summing over at most $4k-1$ shifts and $B_k$ ranges proves the
+first inequality in \eqref{eq:back}.
+
+\section{A single layer suffices}\label{sec:layer}
+Choose data attaining $h(k)$ and a set $S\subseteq\JJ$ of at least
+$h(k)/(k+1)^2$ starts having the same two cardinalities
+$|U_s|=a$ and $|D_{s+d}|=c$. We will produce $|S|^2$ adjacent
+pairs, all in layer $a+c+1$.
+
+Put $V=\sum_i v_i$. Choose positive integers
+\[
+              M>V+d,\qquad D=(M-1)d,\qquad R>(M+1)V+D .
+\]
+Use two copies of the coordinates, followed by two new ones denoted
+by $P$ and $Q$, with respective primary and secondary vectors
+\[
+        (v,Mv,R,R+D),\qquad (b,-K b,0,J).
+\]
+Choose $K>0$ avoiding secondary ties in each two-block class as before.
+Choose $J>(1+K)\sum_i |b_i|$.
+
+For $s,t\in S$, the primary sum
+\begin{equation}\label{eq:digits}
+         R+s+M(t+d)=R+D+(s+d)+Mt
+\end{equation}
+requires exactly one of $P,Q$. Using neither gives at most $(M+1)V$,
+and using both gives at least $2R+D$. The two original primary values
+are uniquely determined once that choice is made, by $M>V$.
+The subsets containing $P$ precede those containing $Q$. Because the
+second copy reverses the secondary order, their two boundary subsets are
+\[
+         (U_s,D_{t+d},P),\qquad (D_{s+d},U_t,Q).
+\]
+These are disjoint and both have cardinality $a+c+1$. Distinct $(s,t)$
+give distinct values in \eqref{eq:digits}. In every class the secondary
+order is strict, since the ranges for the four choices of new coordinates
+are separate except possibly for $P$ versus $Q$, handled by $J$.
+A small positive multiple of the secondary vector added to the primary
+one therefore realizes the full order. Negative entries cause no problem
+for a fixed layer. Restriction to that layer preserves the exhibited
+adjacencies. This proves the last inequality of \eqref{eq:back}.
+
+\section{Passage to the limit}
+By \eqref{eq:product} the sequence $\log h(k)$ is superadditive and
+$0\le\log h(k)\le k\log 2$. Fekete's lemma gives
+$\lim h(k)^{1/k}=\sup h(k)^{1/k}=:\gamma$.
+For $k\ge2$ the comparison
+\[
+             h(k-1)\le g(k)\le(4k-1)B_k\,h(k)
+\]
+gives the asserted limit for $g$ and the explicit upper bound.
+Also $L(k+1)\ge L(k)$, since one may append a weight larger than the sum
+of the absolute values of all old weights. All old subset sums were
+distinct, so the enlarged list also has distinct sums. For $n\ge4$
+take $k=\lfloor(n-2)/2\rfloor$ in \eqref{eq:back} to get
+\[
+               \frac{h(k)^2}{(k+1)^4}\le L(n)\le g(n).
+\]
+Here $2k/n\to1$, proving the common rate.
+
+For clarity we give the two bounds on that rate. By \cite[Definitions
+4--5 and Theorem 3(a)]{CSS}, a representable comparative probability
+order exists on $k$ atoms with $F_{k+1}$ flippable pairs, where
+$F_1=F_2=1$ and $F_{j+2}=F_{j+1}+F_j$. Such an order is realized by
+positive weights. Each flippable pair has disjoint endpoints and is
+adjacent. Thus $g(k)\ge F_{k+1}$ by \cref{lem:prime}, as also noted in
+\cite{Wiki}. For the classical upper bound \cite{ET}, associate to
+a counted pair $(A,B)$ the partition $(A,B,C)$ with
+$C=[k]\setminus(A\cup B)$. Either $A$ in its role as the left endpoint or $B$ as the right endpoint
+determines the pair. So does $C$. Indeed, for fixed $C$, the midpoint must be
+$w([k]\setminus C)/2$, which lies in just one open gap. At least one
+part has size at most $k/3$, whence
+\[
+        g(k)\le 3\sum_{i\le k/3}\binom{k}{i}
+           \le 3\,2^{k/3}(1+1/2)^k .
+\]
+Taking $k$th roots gives the interval in \cref{thm:main}.
+
+\paragraph{A criterion for improving the lower bound.}
+For any $\rho\ge1$, one has $\gamma>\rho$ if and only if some finite
+system satisfies $|\JJ(v,b,d)|>\rho^k$. In particular a single such
+example with $\rho=(1+\sqrt5)/2$ would improve the exponential base.
+Conversely, proving $h(k)\le ((1+\sqrt5)/2)^k$ for every $k$ would
+establish equality. The finite searches alone give no stopping rule for
+upper approximations to $\gamma$.
+
+\section{Finite checks}\label{sec:checks}
+The calculations in this section are independent of the limit proof.
+For comparison, the finite results in \cite{Finite} count adjacencies for $g$.
+Here we certify the auxiliary maxima for $h$.
+For a fixed $v$ form a set of ordered pairs of integers starting with
+$T_0=\{(0,0)\}$ and iterating
+\[
+          T_i=T_{i-1}\cup(T_{i-1}+(v_i,0))\cup(T_{i-1}+(0,v_i)).
+\]
+These are exactly $(v(A),v(B))$ for disjoint subsets of $[i]$.
+For each $d>0$ the number of distinct $(s,s+d)$ in $T_k$ bounds
+$|\JJ(v,b,d)|$ for any secondary rule. The program \texttt{small.py}
+takes the maximum over all positive differences and all nondecreasing
+primary vectors from the finite bound of \cref{thm:rates}. Sorting is
+permitted by a simultaneous relabeling. For $r=\lfloor(k+1)^{(k+1)/2}\rfloor$
+the program visits $\binom{r+k}{k}$ vectors. The inputs below attain
+the resulting upper bounds, as checked by \texttt{checks.py}.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrlll@{}}
+\toprule
+$k$& $r$& Vectors & $h(k)$& $v$& $b$& $d$\\
+\midrule
+1& 2& 3& 1& $(1)$& $(1)$&1\\
+2& 5& 21& 2& $(1,2)$& $(2,1)$&1\\
+3& 16& 969& 3& $(1,2,2)$& $(4,2,1)$&1\\
+4& 55& 455126& 6& $(1,2,4,6)$& $(1,1,1,1)$&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row the starts are $0,1,\ldots,5$. The two starts $2,4$
+have sizes $(1,2)$. With $M=17$, $D=48$, $R=283$, $K=5$ and $J=25$,
+\cref{sec:layer} gives four pairs in layer $4$ on ten coordinates.
+The file \texttt{checks.json} lists ten primes in $[10^{10},1.01\cdot10^{10}]$
+realizing the order by layer and then by the constructed weights.
+All $1024$ divisors are compared as integers. There are $15$ coprime
+adjacencies within layer $4$, including the four prescribed ones.
+These counts make no optimality claim for ten primes.
+
+\paragraph{Scope and disclosure.}
+The rate result addresses part (iii) at exponential scale. It does not
+establish a formula up to constant factors as requested in \cite{FC}.
+OpenAI Codex developed the arguments, text and programs. The accompanying
+research record describes the internal AI checks and the literature
+search. External mathematical review is invited.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3.5pt}\raggedright
+\bibitem{Erdos} P. Erd\H os,
+\href{https://www.renyi.hu/~p_erdos/1981-33.pdf}{Some problems and results on
+additive and multiplicative number theory}. \emph{Analytic Number Theory}
+(Philadelphia, 1980), 1981, 171--182, p.~173.
+\bibitem{FC} Google DeepMind, Formal Conjectures,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1100.lean}{Erd\H os 1100}, especially
+\texttt{erdos\_1100.parts.iii} and its accompanying formulation.
+\bibitem{ET} P. Erd\H os and G. Tenenbaum,
+\href{https://www.renyi.hu/~p_erdos/1989-37.pdf}{Sur les fonctions
+arithm\'etiques li\'ees aux diviseurs cons\'ecutifs}.
+\emph{J. Number Theory} \textbf{31} (1989), 285--311.
+\bibitem{CSS} I. Chevyrev, D. Searles and A. Slinko,
+\href{https://arxiv.org/pdf/1103.3938}{On the number of facets of polytopes
+representing comparative probability orders}. \emph{Order} \textbf{30}
+(2013), 749--761. Definitions and theorem numbers refer to arXiv:1103.3938v1.
+\bibitem{Wiki} Erd\H os Problems, \href{https://erdosproblems.ai/wiki/problems/divisors/E1100}{Problem 1100, assessment and sources}.
+See also M. M. Ross, \href{https://zenodo.org/records/20769000}{A reduction of
+the squarefree coprime adjacent divisor problem and a conditional golden-ratio
+lower bound}, 2026, for an approach via layers.
+\bibitem{Finite} javiergp,
+\href{https://github.com/javiergp/erdos-1100/blob/main/PROOF.md}{Erd\H os problem
+1100, part (iii), exact values and upper bounds}, December 2026,
+and D. Balsa, \href{https://erdosproblemaday.com/submission/lt7zod}{finite
+lower bounds}, December 2026. These concern $g$, as distinct from the auxiliary
+function $h$ of \cref{thm:rates}.
+\end{thebibliography}
+\end{document}

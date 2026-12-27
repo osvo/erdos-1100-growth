@@ -1,0 +1,33 @@
+# Research record
+
+27 December 2026 · Erdős 1100(iii) · Partial result for external review
+
+## Question and status
+
+Given the divisors of a squarefree number in increasing order, count the adjacent pairs with gcd one. The maximum for exactly $k$ distinct prime divisors is $g(k)$. Erdős asks for its growth. The [Formal Conjectures formulation](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1100.lean) asks for the order up to multiplicative constants. The first two parts have earlier answers.
+
+[The note](gaps1100.pdf) proves existence and a finite-system supremum formula for the exponential base. It also proves equality of this base with that obtained using only one cardinality layer. The formula does not supply a numerical value for the base or an effective error bound for truncating the supremum.
+
+## Prior work and checks of scope
+
+* [Erdős, 1981, p. 173](https://www.renyi.hu/~p_erdos/1981-33.pdf#page=3) already describes the subset-sum formulation and bounds with Simonovits. [Erdős and Tenenbaum, 1989](https://www.renyi.hu/~p_erdos/1989-37.pdf) prove the classical exponential upper estimate and results on the other questions.
+* [Chevyrev, Searles and Slinko](https://arxiv.org/pdf/1103.3938), Definitions 4 and 5 and Theorem 3(a), imply the Fibonacci lower bound. The distinction between critical and flippable pairs matters. The [problem wiki](https://erdosproblems.ai/wiki/problems/divisors/E1100) already explains the link to this question.
+* [Ross](https://zenodo.org/records/20769000) studies within-layer adjacencies in a band of nearly equal weights. The note here uses a deterministic comparison to the unrestricted maximum at exponential scale.
+* [javiergp](https://github.com/javiergp/erdos-1100/blob/main/PROOF.md) treats exact small values and a counting relaxation. [Balsa](https://erdosproblemaday.com/submission/lt7zod) supplies finite lower witnesses. The finite table here concerns a separate auxiliary parameter.
+* I checked the [Erdős Problem a Day entry](https://erdosproblemaday.com/problem/1100), the [community catalog](https://github.com/teorth/erdosproblems), the above sources and public searches for exponential rates of coprime adjacent divisors and critical pairs in representable comparative probability orders. I found no earlier demonstration of the common limit in Theorem 1. Priority remains subject to independent verification.
+
+## Route to the result
+
+A direct product of two lists need not preserve adjacency. With lexicographic ordering, many additional sums can lie between the desired two endpoints. Starting from exactly equal primary sums without any secondary ordering also leaves the required pair unspecified. The useful information is the last set of one class and the first set of another. Rounding at a fixed gap scale preserves these two extreme positions. A common integer shift can then be shared by many transitions.
+
+A single added coordinate merges the selected classes and places their two endpoints next to one another. It can change the cardinality difference. Two blocks in opposite secondary orders and a choice between two additional coordinates cancel that difference. The proof only needs a polynomial loss from selecting common endpoint sizes.
+
+## Adversarial review and reproduction
+
+Two AI reviewers independently received the mathematical arguments without a proposed verdict. They checked integer compression, the rounding inequalities, the sign and size of the added weights, the count of distinct starts, the passage to a single layer and the limiting argument. A reviewer noted that a vector with distinct sums in the chosen layer alone can have ties in the preceding layer after appending a coordinate. The manuscript requires all subset sums to be distinct and explains the initial generic perturbation. It also makes the dependence on the fixed interval width and on $k$ explicit.
+
+The limit proof is analytic. The independent check in [check_amplification.py](check_amplification.py) includes mixed secondary signs, zero primary coordinates and a second two-block example. [run.py](run.py) checks the four exact auxiliary maxima, the two-block construction, all 1,024 divisors of a ten-prime example and dyadic rounding on 17,830 eligible pairs from 2,441 vectors. Decimal exponentials suggest prime candidates. Integer comparisons, gcd and trial division certify the example. No machine-checked proof or human peer review is claimed.
+
+## Next step
+
+Test the inequality $h(k)\le ((1+\sqrt5)/2)^k$. Proving it in all dimensions would identify the rate. A single violation would improve the known exponential lower bound. Ignoring the secondary order gives a useful relaxation for small systems. Larger systems require control of which disjoint representatives can be maximal and minimal under the same secondary order.

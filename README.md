@@ -1,0 +1,38 @@
+# The exponential rate of coprime adjacent divisors
+
+Juan Camilo Osorio Oviedo · 27 December 2026
+
+[Manuscript (PDF)](gaps1100.pdf) · [LaTeX source](gaps1100.tex) · [Research record](RESEARCH.md) · [Reproduce the checks](run.py)
+
+This is a **partial result** on [Erdős problem 1100(iii)](https://erdosproblems.ai/wiki/problems/divisors/E1100). For each squarefree integer with $k$ prime factors, sort its divisors and count the neighboring pairs that are coprime. Write $g(k)$ for the largest possible count.
+
+## Results
+
+Theorems 1 and 3 prove that $g(k)^{1/k}$ converges to a number $\gamma$. They give a finite optimization problem $h(k)$ for each $k$ such that
+
+$$
+\gamma=\sup_{k\ge 1} h(k)^{1/k}, \qquad g(k)\le (4k-1)\left(1+\left\lfloor\log_2(k^{1+k/2})\right\rfloor\right)\gamma^k .
+$$
+
+The same exponential rate holds if one counts only a single layer of divisors with a common number of prime factors. For each fixed $k$ and $\varepsilon>0$, all sufficiently large $X$ permit a realization of the optimal single layer with primes in $[X,(1+\varepsilon)X]$.
+
+The existing bounds put $\gamma$ between the golden ratio and $3/2^{2/3}$. Its value and the order of $g(k)$ up to constant factors remain open.
+
+## Reproduction
+
+Use Python 3.10 or later, with assertions enabled. Both programs use only the standard library. The PDF was built with TeX Live, latexmk, newtx and Source Sans Pro.
+
+~~~sh
+python3 -B run.py
+python3 -B check_amplification.py
+python3 -B independent.py
+latexmk -pdf -outdir=build gaps1100.tex
+~~~
+
+* [small.py](small.py) regenerates the [upper certificates](small.csv) for $h(1),\ldots,h(4)$ using all allowed sorted primary weight profiles.
+* [checks.py](checks.py) supplies matching lower witnesses, tests the main constructions and checks a ten-prime example against all 1,024 divisors. [The data](checks.json) label a subset by a bit mask starting with the least significant bit. Each construction row gives the starts $s,t$ and the two masks.
+* [check_amplification.py](check_amplification.py) independently implements the main transformations and checks small cases of $g$. The values $1,2,4,7$ for $g$ and $1,2,3,6$ for $h$ refer to different functions.
+
+[independent.py](independent.py) checks the auxiliary maxima by a second implementation using bit masks. It also verifies the ten primes and the full ordering of their divisors.
+
+OpenAI Codex developed the proofs, text and code. The internal adversarial reviews were by AI agents. Human peer review and formal verification are outstanding.
