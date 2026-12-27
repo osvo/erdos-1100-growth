@@ -1,0 +1,312 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Pairing complements in the coprime divisor problem},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Coprime adjacent divisors}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1100(iii)\quad / \quad PARTIAL RESULT}\\[10pt]
+{\LARGE\bfseries\color{ink}Pairing complements in the\\[3pt] coprime divisor problem}\\[9pt]
+{\large Juan Camilo Osorio Oviedo}\\[3pt]
+{\small 27 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+We prove that a squarefree integer with $k$ prime factors has at most
+$k^{9/14}(k+1)^{5/14}\sigma^k$ coprime pairs of consecutive divisors,
+where $\sigma<1.84546$. The key estimate translates one gap using
+the primes omitted by two pairs. At a cut through the translated
+gap, the symmetric difference of the omitted sets specifies the
+longer original interval and recovers both pairs. A quadratic form
+combines this estimate with a bound for individual gaps.
+\end{abstract}
+\section{Result and notation}
+For $n$ with all its positive divisors listed as $1=d_1<\cdots<d_{\tau(n)}=n$,
+write
+\[
+  g(k)=\max_{\substack{n\ {\rm squarefree}\\\omega(n)=k}}
+  \#\{1\le i<\tau(n):\gcd(d_i,d_{i+1})=1\},
+\]
+where $\omega$ counts distinct prime factors. Erd\H os asked for the growth
+of $g(k)$ \cite[p.~173]{Erdos}. This is part (iii) of problem~1100
+\cite{FC}. The exponential upper base from Erd\H os and Tenenbaum
+\cite[Th\'eor\`eme~1]{ET} is $3/2^{2/3}=1.88988\ldots$.
+The single-gap estimate in \cite{First} reduced it to $1.85839$.
+This note gives a further reduction and includes all the arguments
+needed for the upper bound.
+
+\begin{theorem}\label{thm:main}
+For every $k\ge1$,
+\[
+ g(k)\le k^{9/14}(k+1)^{5/14}\sigma^k,\qquad
+ \sigma=\left(\frac{235106677411957}{42283683900000}\right)^{5/14}
+ <1.84546.
+\]
+Consequently $g(k)=O(1.84546^k)$.
+\end{theorem}
+
+Let $v\in\R^k$, write $[k]=\{1,\dots,k\}$ and identify a set
+$A\subseteq[k]$ with its indicator vector. Put $v(A)=v\cdot A$ and
+$V=v([k])$. Consider a family indexed by $i\in I$ of pairs of
+disjoint subsets $(A_i,B_i)$. Set
+\[
+ a_i=v(A_i),\qquad b_i=v(B_i),\qquad
+ C_i=[k]\setminus(A_i\cup B_i),\qquad c_i=|C_i|.
+\]
+Assume either of these conditions.
+\begin{enumerate}[label=\textnormal{(\Alph*)},leftmargin=2.3em]
+\item\label{it:G} $a_i<b_i$ and the open intervals $(a_i,b_i)$ are
+pairwise disjoint.
+\item\label{it:D} The $a_i$ are distinct and $b_i-a_i=d$ for a fixed
+$d\in\R$.
+\end{enumerate}
+In either case $v(C_i)$ determines $i$, since
+$(V-v(C_i))/2=(a_i+b_i)/2$ is the midpoint. In~\ref{it:G} the
+midpoint lies strictly inside its interval. In~\ref{it:D} subtract
+$d/2$ to recover the start. For the divisor problem take $v_j=\log p_j$
+for the distinct prime factors of $n$. Coprime neighbors give disjoint
+sets of primes and consecutive subset sums, hence satisfy~\ref{it:G}.
+We prove the bound of \cref{thm:main} for $|I|$ in~\ref{it:G} and
+the bound $\sigma^k$ in~\ref{it:D}.
+
+\newpage
+\section{A weighted estimate at a cut}
+Take a nonnegative $F$ on $\Z^k$ with finite support and
+$\sum_X F(X)^2=1$. Consider a finite collection of terms $e$, each
+with endpoints $X_e,Y_e\in\supp F$ and weights $Z_e,Q_e\ge0$.
+Put $x_e=v\cdot X_e$ and $y_e=v\cdot Y_e$.
+
+\begin{lemma}\label[lemma]{lem:cuts}
+Suppose that for each ordered pair $(X,Y)$ we have
+\[
+ \sum_{e:\,(X_e,Y_e)=(X,Y)} Q_e^2\le1.
+\]
+Write $T=\sum_e Z_e Q_e F(X_e)F(Y_e)$.
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2.1em]
+\item If $x_e<y_e$ and $\sum_{e:\,x_e<h<y_e}Z_e^2\le1$ for every
+real $h$, then $T\le\frac12\lceil\log_2|\supp F|\rceil$.
+\item If $y_e=x_e+d$ for a fixed $d\in\R$ and
+$\sum_{e:\,x_e=h}Z_e^2\le1$ for every real $h$, then $T\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\mu(L)=\sum_{X:\,v\cdot X\in L}F(X)^2$.
+For terms in any group with $x_e\in L$, $y_e\in R$ and
+$\sum Z_e^2\le1$, Cauchy--Schwarz gives
+\[
+ \sum Z_eQ_eF(X_e)F(Y_e)
+ \le\left(\sum Q_e^2 F(X_e)^2 F(Y_e)^2\right)^{1/2}
+ \le\sqrt{\mu(L)\mu(R)}.
+\]
+The last inequality groups repeated endpoint pairs.
+
+For (i) split the ordered set of distinct points of $\supp\mu$ into a
+lower half $L$ and an upper half $R$ with sizes differing by at most
+one. Repeat on each nonsingleton child, stopping at singletons. Assign
+a term to the unique node where $x_e,y_e$ first separate. At that node
+every assigned term crosses any $h$ strictly between $\max L$ and $\min R$.
+Their sum is at most $\sqrt{\mu(L)\mu(R)}\le\mu(L\cup R)/2$. The nodes
+at any given depth have total mass at most one. There are at most
+$\lceil\log_2|\supp F|\rceil$ internal depths, since each split at
+least halves the size up to rounding upwards.
+
+For (ii) group by $x_e=h$ and sum the bounds
+$\sqrt{\mu(\{h\})\mu(\{h+d\})}$ over $h\in\supp\mu$.
+Cauchy--Schwarz gives at most one.
+\end{proof}
+
+\subsection*{One complement}
+Normalize the rows $(767,627,134,1)$ and $(952,307,9)$ separately
+to Euclidean norm one, obtaining sequences $x,z$ indexed from zero
+and extended by zeros. Put $p=\sum_j z_j x_j x_{j+1}$, $q=\sum_j z_j x_j^2$.
+We have
+\begin{equation}\label{eq:single}
+ \sum_{i\in I}p^{k-c_i}q^{c_i}\le K_1,\qquad
+ K_1=k\ \text{in \ref{it:G}},\quad K_1=1\ \text{in \ref{it:D}}.
+\end{equation}
+Indeed, with $F=x^{\otimes k}$, expand the sum over terms
+$e=(i,w)$, $w\in\Z^k$, using $X_e=w+A_i$, $Y_e=w+B_i$,
+$Z_e=\prod_j z_{w_j}$ and $Q_e=1$. Drop zero terms. Each coordinate
+outside $C_i$ contributes $p$ and each coordinate in $C_i$ contributes
+$q$. The endpoints recover $w$ by coordinatewise minimum and hence $i$.
+For a given cut or start $h$, each $w$ occurs at most once, since
+$h-v\cdot w$ lies in the original gap in~\ref{it:G} or equals $a_i$
+in~\ref{it:D}. Apply \cref{lem:cuts} with $|\supp F|=4^k$.
+
+\newpage
+\section{Two complements}
+Normalize each of the following rows separately to norm one,
+keeping the indicated order of entries.
+\[
+ (r,s)\ \propto\ (75,68),\qquad
+ (t,u)\ \propto\ (91,50),\qquad
+ (\ell,m)\ \propto\ (35,16).
+\]
+All entries are positive. Define matrices indexed by $0,1$ by
+\[
+ K=\begin{pmatrix}rs\,t\ell & rs\,um\\ s^2u&r^2t\end{pmatrix},
+ \qquad L=\begin{pmatrix}K_{00}&\sqrt{K_{01}K_{10}}\\
+ \sqrt{K_{01}K_{10}}&K_{11}\end{pmatrix}.
+\]
+For a two-by-two matrix $M$, the entry $M^{\otimes k}_{C,D}$ is the
+product of $M_{C_j,D_j}$ over the $k$ bit positions of the two sets.
+We will prove
+\begin{align}
+ \sum_{i,j\in I:\ c_i=c_j} L^{\otimes k}_{C_i,C_j}
+   &\le k &&\text{in \ref{it:G}},\label{eq:G}\\
+ \sum_{i,j\in I} L^{\otimes k}_{C_i,C_j}
+   &\le 1 &&\text{in \ref{it:D}}.\label{eq:D}
+\end{align}
+
+In~\ref{it:D} take all ordered pairs $e=(i,j)$. In~\ref{it:G}
+take just those satisfying
+\[
+ c_i=c_j,\qquad b_i-a_i\le b_j-a_j .
+\]
+For each such term put $C=C_i$, $D=C_j$, $R=C\setminus D$ and
+$E=C\mathbin{\triangle}D$. With $F=(r,s)^{\otimes k}$ on the binary
+cube and zero elsewhere use
+\[
+ X_e=A_i\cup R,\qquad Y_e=B_i\cup R,\qquad
+ Z_e=t^{k-|E|}u^{|E|},\qquad
+ Q_e=\ell^{k-|C\cup D|} m^{|D\setminus C|}.
+\]
+The summand $Z_e Q_e F(X_e)F(Y_e)$ is exactly $K^{\otimes k}_{C,D}$.
+Indeed, outside $C$ just one endpoint uses a coordinate, giving $rs$.
+Inside $C$ both use it on $C\setminus D$ and neither uses it on $C\cap D$.
+
+\paragraph{Fix the two endpoints.}
+Their intersection is $R$. Removing $R$ recovers $A_i,B_i$ and
+hence $i,C$. The bits of $D$ on $C$ are now fixed by $D\cap C=C\setminus R$.
+The remaining bits determine $j$ if they give an admissible $D$.
+Summing $Q_e^2$ over all possibilities therefore costs at most
+$(\ell^2+m^2)^{k-|C|}=1$.
+
+\paragraph{Fix the cut and $E$.}
+The midpoint of the translated pair satisfies
+\begin{equation}\label{eq:middle}
+ \frac{x_e+y_e}{2}=\frac{V-v(C)}{2}+v(R)
+   =\frac{V-v(D)}{2}+\frac{v(E)}2
+   =\frac{a_j+b_j}2+\frac{v(E)}2 ,
+\end{equation}
+since $2R=C-D+E$ as vectors. In~\ref{it:G}, if $x_e<h<y_e$,
+then $h-v(E)/2$ lies in $(a_j,b_j)$ by the length restriction.
+This point identifies $j$ even when two intervals touch.
+In~\ref{it:D}, $x_e=h$ gives $a_j=h-v(E)/2$ by \eqref{eq:middle}.
+In both cases $E$ and $D$ now give $C$ and hence $i$.
+Each $E$ occurs at most once in the group, so $\sum Z_e^2\le1$.
+
+\paragraph{Symmetrization.}
+In~\ref{it:G}, \cref{lem:cuts}(i) bounds the selected sum by $k/2$.
+For $c_i=c_j$, the two off-diagonal bit patterns occur equally often,
+so the product for $K$ equals that for $L$. At least one ordering of
+each pair occurs, proving \eqref{eq:G}. In~\ref{it:D},
+\cref{lem:cuts}(ii) gives at most one. Averaging a product with
+its transpose dominates their geometric mean, the product for $L$.
+This proves \eqref{eq:D}.
+
+\newpage
+\section{Combining the estimates}
+Put
+\[
+ J=\frac1{100000}
+ \begin{pmatrix}39663&14712\\14712&48100\end{pmatrix},
+ \qquad w=\frac1{100000}\begin{pmatrix}133705\\116604\end{pmatrix}.
+\]
+The matrix $J$ is positive definite and bounded entrywise by $L$.
+Let $f$ be the indicator of the family $\{C_i:i\in I\}$ on the binary
+cube, $f_c$ its restriction to sets of size $c$ extended by zero, and
+$M=J^{\otimes k}$. By \eqref{eq:G} we have
+$\sum_c f_c^{\mathsf T}M f_c\le k$ in~\ref{it:G}. Cauchy--Schwarz
+in the norm induced by $M$ gives
+$f^{\mathsf T}M f\le(k+1)\sum_c f_c^{\mathsf T}M f_c$.
+In~\ref{it:D} we apply \eqref{eq:D} directly. Thus
+\[
+ f^{\mathsf T}M f\le K_2,\qquad
+ K_2=k(k+1)\ \text{in \ref{it:G}},\quad K_2=1\ \text{in \ref{it:D}}.
+\]
+Use $M^{-1}=(J^{-1})^{\otimes k}$ and write
+$\eta=w^{\mathsf T}J^{-1}w$. The distinctness of the $C_i$ gives
+\[
+ \sum_i w_0^{k-c_i} w_1^{c_i}
+ =f^{\mathsf T}w^{\otimes k}
+ \le\sqrt{(f^{\mathsf T}M f)
+         ((w^{\otimes k})^{\mathsf T} M^{-1} w^{\otimes k})}
+ \le\sqrt{K_2\eta^k}.
+\]
+As $p^2w_0^5\ge1$ and $q^2w_1^5\ge1$, H\"older and \eqref{eq:single}
+give
+\[
+ |I|\le\sum_i(p^{k-c_i}q^{c_i})^{2/7}
+                (w_0^{k-c_i}w_1^{c_i})^{5/7}
+       \le K_1^{2/7} K_2^{5/14}\eta^{5k/14}.
+\]
+This proves both bounds with $\sigma=\eta^{5/14}$. The strict inequality
+$\sigma<1.84546$ absorbs the polynomial factor in \cref{thm:main}.
+
+\paragraph{Arithmetic.}
+One can verify all comparisons by rational arithmetic.
+Here $p=483620100/\sqrt W$, $q=680903335/\sqrt W$ with
+$W=999383598372656250$. For $J\le L$ entrywise, check
+\[
+ J_{00}^2\le r^2s^2t^2\ell^2,\quad
+ J_{01}^4\le r^2s^6u^4m^2,\quad
+ J_{11}^2\le r^4t^2 .
+\]
+The determinant is positive. Direct substitution yields
+$\eta=235106677411957/42283683900000$ and
+$\eta^5<(184546/100000)^{14}$. The file \texttt{check.py} verifies
+these comparisons with integers and fractions.
+
+\paragraph{Scope.}
+The exact exponential base and the order up to constant factors remain open.
+OpenAI Codex developed the arguments, text and code. Two independent AI
+reviews examined the proof. External mathematical review is invited.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\raggedright
+\bibitem{Erdos} P. Erd\H os,
+\href{https://www.renyi.hu/~p_erdos/1981-33.pdf}{Some problems and results
+on additive and multiplicative number theory}.
+\emph{Analytic Number Theory} (Philadelphia, 1980), 1981, 171--182.
+\bibitem{FC} Google DeepMind, Formal Conjectures,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1100.lean}{Erd\H os 1100},
+\texttt{erdos\_1100.parts.iii}.
+\bibitem{ET} P. Erd\H os and G. Tenenbaum,
+\href{https://www.renyi.hu/~p_erdos/1989-37.pdf}{Sur les fonctions arithm\'etiques
+li\'ees aux diviseurs cons\'ecutifs}. \emph{J. Number Theory} \textbf{31}
+(1989), 285--311.
+\bibitem{First} J. C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-1100-growth/blob/ed0dc49d7837ef85fd3eadb8500583a6a109015c/translations/translations.pdf}{An improved upper bound for coprime adjacent divisors}.
+Research note, 27 December 2026.
+\end{thebibliography}
+\end{document}

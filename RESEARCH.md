@@ -36,6 +36,14 @@ Initially I restricted translations to subsets of the unused coordinates. Allowi
 
 Two reviewers were independently given both cases of the mathematical argument without a suggested verdict. They tested the recovery map, collisions of projected sums, signed and zero weights, touching gaps, the case of zero shift and the integer certificate. They reported no outstanding objections. Their separate exploratory tests used 220 and 340 weight vectors, with overlap. The public [integer check](translations/check.py) uses an additional grid of 923 sorted vectors and includes two negative controls. The explicit weights were selected by numerical experimentation. The comparisons proving the stated bound are integer inequalities and require no optimality claim.
 
+## Pairing complements
+
+The [third note](paircuts/paircuts.pdf) lowers the base to less than 1.84546. It uses the symmetric difference of two complements at a cut. A cut in the translated gap for $i$ determines the pair for $j$ only after imposing the length order in the proof. With equal complement sizes the resulting product is symmetric in the two indices. A positive definite rational matrix bounds the resulting quadratic form from below, entry by entry. Combining the estimate with the single-gap one gives Theorem 1. The fixed-shift version works even for shift zero and gives a pure exponential bound.
+
+Separate AI reviewers checked the two reconstruction arguments, length ordering, symmetrization, tensor norm and all constants without being given a proposed verdict. The text gives the start-point identity in the fixed-shift case and explains the pairing with the transpose in the arithmetic-geometric mean inequality. No objections remain from these reviews. [The program](paircuts/check.py) checks six strict rational inequalities, positive definiteness and the exact value of the dual form. It tests a further 41,876 terms in finite families.
+
+The relaxed fixed-shift problem can exceed the golden-ratio threshold. For weights $(1,2,4,6,12,18)$ and shift $9$, all starts $0$ through $17$ have disjoint representatives. They cannot all use the same secondary ordering. Starts $3$ and $12$ force opposite rankings of the representations $2+4+6$ and $12$. This obstructs an attempt to identify the exact base using only arbitrary representatives.
+
 ## Next step
 
 Test the inequality $h(k)\le ((1+\sqrt5)/2)^k$. Proving it in all dimensions would identify the rate. A single violation would improve the known exponential lower bound. Ignoring the secondary order gives a useful relaxation for small systems. Larger systems require control of which disjoint representatives can be maximal and minimal under the same secondary order.

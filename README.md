@@ -1,6 +1,10 @@
 # The exponential rate of coprime adjacent divisors
 
-**New exponential upper bound** · [Second note (PDF)](translations/translations.pdf) · [Source](translations/translations.tex) · [Integer checks](translations/check.py)
+**Current upper bound** · [Pairing complements (PDF)](paircuts/paircuts.pdf) · [Source](paircuts/paircuts.tex) · [Rational certificate](paircuts/certificate.json)
+
+For every $k\ge1$ the [third note](paircuts/) proves $g(k)\le k^{9/14}(k+1)^{5/14}\sigma^k$ with $\sigma=1.8454587321\ldots<1.84546$. It gives a self-contained proof of the strongest bound in this repository.
+
+[Second note (PDF)](translations/translations.pdf) · [Source](translations/translations.tex) · [Integer checks](translations/check.py)
 
 For every $k\ge1$ the second note proves $g(k)\le k^{5/7}\rho^k$ with $\rho=1.8583897274\ldots<1.85839$. The proof uses translated subset sums and is independent of the limit theorem in the first note.
 
@@ -20,10 +24,10 @@ $$
 
 The same exponential rate holds if one counts only a single layer of divisors with a common number of prime factors. For each fixed $k$ and $\varepsilon>0$, all sufficiently large $X$ permit a realization of the optimal single layer with primes in $[X,(1+\varepsilon)X]$.
 
-The first note quotes the classical upper base $3/2^{2/3}=1.88988\ldots$. The [second note](translations/) improves it. Combined with the Fibonacci lower bound, this yields
+The first note quotes the classical upper base $3/2^{2/3}=1.88988\ldots$. The [second](translations/) and [third](paircuts/) notes improve it. Combined with the Fibonacci lower bound, the current result gives
 
 $$
-\frac{1+\sqrt5}{2}\le\gamma\le\rho<1.85839.
+\frac{1+\sqrt5}{2}\le\gamma\le\sigma<1.84546.
 $$
 
 The exact base and the order of $g(k)$ up to constant factors remain open.
@@ -33,6 +37,7 @@ The exact base and the order of $g(k)$ up to constant factors remain open.
 Use Python 3.10 or later, with assertions enabled. The programs use only the standard library. The PDFs were built with TeX Live, latexmk, newtx and Source Sans Pro.
 
 ~~~sh
+python3 -B paircuts/check.py
 python3 -B translations/check.py
 python3 -B run.py
 python3 -B check_amplification.py
